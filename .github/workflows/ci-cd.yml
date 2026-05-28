@@ -2,7 +2,8 @@ name: CI/CD con Docker
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -28,5 +29,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Build Docker
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir imagen Docker
         run: docker build -t proyecto-ci-cd .
